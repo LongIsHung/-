@@ -1,0 +1,45 @@
+{
+  "name": "connection-informer",
+  "version": "1.0.0",
+  "description": "موقع احترافي لتحليل اتصالات الإنترنت للملفات التنفيذية مع تصميم 3D متقدم",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "live-server --port=8000",
+    "build": "echo 'No build process needed for static site'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "network-analysis",
+    "executable-files",
+    "security",
+    "reverse-engineering",
+    "web-application",
+    "arabic",
+    "3d-design"
+  ],
+  "author": {
+    "name": "كونكشن انفيدر",
+    "email": "info@connectioninformer.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/connectioninformer/website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/connectioninformer/website/issues"
+  },
+  "homepage": "https://connectioninformer.com",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

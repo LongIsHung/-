@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كونكشن انفيدر - محلل اتصالات الإنترنت</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="موقع احترافي لتحليل اتصالات الإنترنت للملفات التنفيذية مع تصميم 3D متقدم">
+    <meta name="keywords" content="تحليل, اتصالات, إنترنت, ملفات تنفيذية, أمان, شبكات">
+    <meta name="author" content="كونكشن انفيدر">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-network-wired"></i>
+                <h1>كونكشن انفيدر</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link">الرئيسية</a>
+                <a href="#about" class="nav-link">حول الموقع</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">محلل اتصالات الإنترنت</span>
+                    <br>للملفات التنفيذية
+                </h1>
+                <p class="hero-description">
+                    اكتشف اتصالات الإنترنت للملفات التنفيذية (.exe) والمكتبات (.dll)
+                    <br>تحليل شامل للاتصالات، عناوين IP، والوجهات
+                </p>
+                            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openFileUpload()">
+                    <i class="fas fa-upload"></i>
+                    ارفع ملف للتحليل
+                </button>
+            </div>
+            </div>
+            <div class="hero-visual">
+                <div class="network-animation">
+                    <div class="node node-1">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <div class="connection-line"></div>
+                    <div class="node node-2">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="connection-line"></div>
+                    <div class="node node-3">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- File Upload Section -->
+    <section class="upload-section">
+        <div class="container">
+            <div class="upload-card">
+                <div class="upload-header">
+                    <h2>تحليل الملف التنفيذي</h2>
+                    <p>اختر ملف .exe أو .dll لتحليل اتصالاته</p>
+                </div>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>اسحب وأفلت الملف هنا</h3>
+                    <p>أو اضغط لاختيار ملف</p>
+                    <input type="file" id="fileInput" accept=".exe,.dll" hidden>
+                </div>
+                <div class="upload-info">
+                    <div class="info-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>تحليل آمن 100%</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>نتائج فورية</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-eye"></i>
+                        <span>تحليل شامل</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="container">
+            <div class="results-header">
+                <h2>نتائج التحليل</h2>
+                <button class="btn btn-outline" onclick="exportResults()">
+                    <i class="fas fa-download"></i>
+                    تصدير النتائج
+                </button>
+            </div>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="card-header">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>معلومات الملف</h3>
+                    </div>
+                    <div class="card-content" id="fileInfo">
+                        <!-- File info will be populated here -->
+                    </div>
+                </div>
+                <div class="result-card">
+                    <div class="card-header">
+                        <i class="fas fa-network-wired"></i>
+                        <h3>الاتصالات المكتشفة</h3>
+                    </div>
+                    <div class="card-content" id="connectionsInfo">
+                        <!-- Connections will be populated here -->
+                    </div>
+                </div>
+                <div class="result-card">
+                    <div class="card-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>عناوين IP</h3>
+                    </div>
+                    <div class="card-content" id="ipInfo">
+                        <!-- IP addresses will be populated here -->
+                    </div>
+                </div>
+                <div class="result-card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>إحصائيات الاتصال</h3>
+                    </div>
+                    <div class="card-content" id="statsInfo">
+                        <!-- Statistics will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2>حول كونكشن انفيدر</h2>
+                <p>
+                    كونكشن انفيدر هو أداة متقدمة لتحليل اتصالات الإنترنت للملفات التنفيذية والمكتبات.
+                    مصمم خصيصاً لمساعدة الباحثين ومطوري البرمجيات ومحللي الأمان في فهم سلوك البرامج.
+                </p>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-search"></i>
+                        <h3>تحليل دقيق</h3>
+                        <p>اكتشاف شامل لجميع اتصالات الإنترنت</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>أمان تام</h3>
+                        <p>تحليل آمن بدون رفع الملفات للخادم</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-rocket"></i>
+                        <h3>سرعة عالية</h3>
+                        <p>نتائج فورية مع تقارير مفصلة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>كونكشن انفيدر</h3>
+                    <p>أداة تحليل اتصالات الإنترنت المتقدمة</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#about">حول الموقع</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 كونكشن انفيدر. جميع الحقوق محفوظة.</p>
+                <p>رقم الترخيص: 99</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div class="modal" id="loadingModal">
+        <div class="modal-content">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <h3>جاري تحليل الملف...</h3>
+            <p>يرجى الانتظار بينما نقوم بتحليل اتصالات الملف</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
